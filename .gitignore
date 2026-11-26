@@ -1,0 +1,44 @@
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Environment & Secrets
+.env
+
+# Database
+db.sqlite3
+db.sqlite3-journal
+
+# Data pipeline outputs (regeneratable via scripts/)
+data/1_raw_pdfs/
+data/2_extracted_text/
+data/3_cleaned_text/
+data/4_structured_chunks/
+data/5_vector_store/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Django
+*.log
+staticfiles/
+media/

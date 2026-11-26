@@ -1,0 +1,106 @@
+/* Custom Animations */
+.fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Staggered fade for result page elements */
+.fade-in-delay-1 {
+    animation: fadeIn 0.8s ease-out 0.2s forwards;
+    opacity: 0;
+}
+.fade-in-delay-2 {
+    animation: fadeIn 0.8s ease-out 0.5s forwards;
+    opacity: 0;
+}
+
+/* Subtle breathing animation for the loading state */
+.breathing {
+    animation: breathing 3s ease-in-out infinite;
+}
+
+@keyframes breathing {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Rotating loading text */
+.loading-text-cycle .loading-msg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    animation: cycleText 6s linear infinite;
+}
+.loading-text-cycle .loading-msg:nth-child(2) { animation-delay: 2s; }
+.loading-text-cycle .loading-msg:nth-child(3) { animation-delay: 4s; }
+
+@keyframes cycleText {
+    0%   { opacity: 0; }
+    5%   { opacity: 1; }
+    30%  { opacity: 1; }
+    35%  { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* Textarea scrollbar */
+textarea::-webkit-scrollbar {
+    width: 4px;
+}
+textarea::-webkit-scrollbar-track {
+    background: transparent;
+}
+textarea::-webkit-scrollbar-thumb {
+    background-color: rgba(181, 136, 99, 0.3);
+    border-radius: 20px;
+}
+
+/* Button press effect */
+button[type="submit"]:active {
+    transform: scale(0.97);
+}
+
+/* Reflection text — generous line height for readability */
+.reflection-text {
+    line-height: 1.9;
+    letter-spacing: 0.01em;
+}
+
+/* Additional staggered fades for multi-section result page */
+.fade-in-delay-3 {
+    animation: fadeIn 0.8s ease-out 0.8s forwards;
+    opacity: 0;
+}
+.fade-in-delay-4 {
+    animation: fadeIn 0.8s ease-out 1.1s forwards;
+    opacity: 0;
+}
+.fade-in-delay-5 {
+    animation: fadeIn 0.8s ease-out 1.4s forwards;
+    opacity: 0;
+}
+
+/* Story section left-border accent */
+.story-accent {
+    border-left: 2px solid rgba(181, 136, 99, 0.3);
+    padding-left: 1.5rem;
+}
+
+/* Section card subtle hover lift */
+.section-card {
+    transition: transform 0.4s ease, border-color 0.5s ease;
+}
+.section-card:hover {
+    transform: translateY(-2px);
+}

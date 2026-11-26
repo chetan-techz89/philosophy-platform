@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full fade-in pb-10">
+    <!-- Left Column: The main input area -->
+    <div class="lg:col-span-2 flex flex-col gap-6">
+        
+        <!-- Welcome Card -->
+        <div class="p-8 md:p-10 rounded-3xl bg-darkslate/40 border border-white/5 backdrop-blur-md shadow-lg relative overflow-hidden group hover:border-white/10 transition-colors duration-500">
+            <div class="absolute -right-10 -top-10 p-8 opacity-10 group-hover:opacity-20 transition-opacity duration-700 pointer-events-none">
+                <div class="w-64 h-64 border border-caramel rounded-full"></div>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-serif text-white mb-3 relative z-10 tracking-wide">Inner Dialogue</h2>
+            <p class="text-warmgray font-light max-w-md relative z-10 text-lg">What is weighing on your mind today? Write without filter or judgment.</p>
+        </div>
+
+        <!-- The Form Card -->
+        <div id="form-card" class="flex-grow p-8 md:p-10 rounded-3xl bg-darkslate/20 border border-white/5 backdrop-blur-lg shadow-xl flex flex-col group hover:border-white/10 transition-colors duration-500">
+            <form method="POST" id="reflection-form" class="w-full flex flex-col h-full min-h-[350px]">
+                {% csrf_token %}
+                
+                <div class="flex-grow relative mb-6">
+                    <textarea name="user_input" id="user-input"
+                        placeholder="E.g., I feel like I am constantly comparing myself to others..."
+                        class="w-full h-full min-h-[200px] bg-transparent border-none resize-none text-xl md:text-2xl font-serif text-sand placeholder-mutedteal focus:ring-0 outline-none leading-relaxed transition-all"
+                        minlength="20" required></textarea>
+                </div>
+
+                {% if form.user_input.errors %}
+                <p class="text-red-400/80 text-sm mb-4 bg-red-400/10 px-4 py-2 rounded-lg inline-block">{{ form.user_input.errors.0 }}</p>
+                {% endif %}
+
+                <div class="flex justify-between items-center pt-6 border-t border-white/10">
+                    <span class="text-xs tracking-widest uppercase text-mutedteal flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-caramel animate-pulse"></span>
+                        Secure Space
+                    </span>
+                    <button type="submit" id="submit-btn" class="px-8 py-3.5 bg-white/5 border border-white/10 hover:bg-caramel hover:border-caramel hover:text-obsidian hover:shadow-[0_0_20px_rgba(181,136,99,0.3)] text-sand font-medium rounded-full transition-all duration-300 flex items-center gap-3">
+                        Seek Clarity
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Loading State (hidden by default) -->
+        <div id="loading-state" class="hidden flex-grow p-10 md:p-14 rounded-3xl bg-darkslate/30 border border-caramel/20 backdrop-blur-lg shadow-xl flex flex-col items-center justify-center min-h-[350px]">
+            <div class="w-16 h-16 rounded-full border-2 border-caramel/30 flex items-center justify-center mb-8 breathing">
+                <div class="w-3 h-3 rounded-full bg-caramel"></div>
+            </div>
+            <div class="loading-text-cycle relative h-8 w-full max-w-sm text-center">
+                <span class="loading-msg text-lg font-serif text-warmgray italic">Consulting the texts...</span>
+                <span class="loading-msg text-lg font-serif text-warmgray italic">Weaving a reflection...</span>
+                <span class="loading-msg text-lg font-serif text-warmgray italic">Listening to the silence...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Inspirational / Static Cards -->
+    <div class="flex flex-col gap-6">
+        <!-- Inspiration Card 1 -->
+        <div class="p-8 rounded-3xl bg-darkslate/60 border border-white/5 backdrop-blur-md shadow-lg relative overflow-hidden flex flex-col justify-between min-h-[250px] group cursor-pointer hover:border-caramel/40 transition-colors duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 to-transparent z-0"></div>
+            
+            <div class="relative z-10 flex justify-between items-start mb-12">
+                <span class="text-xs tracking-widest uppercase text-caramel font-medium">Daily Wisdom</span>
+                <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-caramel group-hover:text-obsidian group-hover:border-caramel transition-colors duration-300 text-white">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                </div>
+            </div>
+            
+            <div class="relative z-10">
+                <h3 class="text-2xl font-serif text-white mb-2 group-hover:text-caramel transition-colors">Marcus Aurelius</h3>
+                <p class="text-sm text-warmgray italic">"You have power over your mind - not outside events."</p>
+            </div>
+        </div>
+
+        <!-- Inspiration Card 2 -->
+        <div class="p-8 rounded-3xl bg-gradient-to-br from-mutedteal/20 to-darkslate/40 border border-white/5 backdrop-blur-md shadow-lg flex-grow flex flex-col group cursor-pointer hover:border-white/20 transition-all duration-500 hover:-translate-y-1">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-full bg-caramel/20 flex items-center justify-center text-caramel">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                </div>
+                <span class="text-sm font-medium text-warmgray tracking-wide">Methodology</span>
+            </div>
+            
+            <div class="mt-auto">
+                <h3 class="text-xl font-serif text-white mb-3">The Art of Detachment</h3>
+                <p class="text-sm text-mutedteal leading-relaxed mb-6">Observe your thoughts as passing clouds. Do not anchor to them. Our engine helps isolate the emotion.</p>
+                <button class="px-6 py-2.5 rounded-full border border-white/10 text-xs uppercase tracking-widest text-white hover:bg-white hover:text-obsidian transition-colors font-medium">Read More</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Show philosophical loading state on form submit
+    document.getElementById('reflection-form').addEventListener('submit', function() {
+        document.getElementById('form-card').classList.add('hidden');
+        document.getElementById('loading-state').classList.remove('hidden');
+        document.getElementById('loading-state').classList.add('flex');
+    });
+</script>
+{% endblock content %}

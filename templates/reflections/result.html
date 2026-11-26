@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="w-full flex flex-col max-w-4xl mx-auto py-4">
+    
+    <!-- User Input Card -->
+    <div class="w-full p-8 rounded-3xl bg-darkslate/20 border border-white/5 backdrop-blur-md mb-8 shadow-md fade-in">
+        <div class="flex items-center gap-3 mb-4">
+            <div class="w-2 h-2 rounded-full bg-mutedteal"></div>
+            <span class="text-xs uppercase tracking-widest text-mutedteal font-medium">Your Reflection</span>
+        </div>
+        <p class="font-serif italic text-warmgray text-xl leading-relaxed">
+            "{{ input }}"
+        </p>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- SECTION 1: Psychology — Understanding              -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    {% if sections.psychology %}
+    <div class="w-full p-8 md:p-10 rounded-3xl bg-darkslate/30 border border-mutedteal/20 backdrop-blur-md shadow-lg mb-6 section-card fade-in-delay-1 hover:border-mutedteal/40">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="w-11 h-11 rounded-full bg-mutedteal/20 flex items-center justify-center text-mutedteal">
+                <!-- Brain/Mind Icon -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>
+            </div>
+            <div class="flex flex-col">
+                <span class="text-xs tracking-widest uppercase text-mutedteal font-semibold">Understanding</span>
+                <span class="text-sm text-mutedteal/60">The pattern beneath the feeling</span>
+            </div>
+        </div>
+        <p class="text-lg text-sand leading-relaxed font-light">
+            {{ sections.psychology }}
+        </p>
+    </div>
+    {% endif %}
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- SECTION 2: Philosophy — Philosophical Insight       -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    {% if sections.philosophy %}
+    <div class="w-full p-10 md:p-14 rounded-3xl bg-gradient-to-b from-darkslate/60 to-obsidian border border-white/10 backdrop-blur-xl shadow-2xl relative overflow-hidden mb-6 section-card fade-in-delay-2 group hover:border-caramel/30">
+        <!-- Decorative Glow -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-caramel/5 rounded-full blur-3xl pointer-events-none transition-opacity duration-700 group-hover:opacity-100 opacity-50"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-mutedteal/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="flex items-center gap-4 mb-8 relative z-10">
+            <div class="w-12 h-12 rounded-full bg-caramel flex items-center justify-center text-obsidian shadow-lg shadow-caramel/20">
+                <!-- Lightning Icon -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            </div>
+            <div class="flex flex-col">
+                <span class="text-xs tracking-widest uppercase text-caramel font-semibold">Philosophical Insight</span>
+                <span class="text-sm text-mutedteal">Grounded in ancient wisdom</span>
+            </div>
+        </div>
+        
+        <div class="relative z-10">
+            <!-- Decorative quote mark -->
+            <div class="absolute -left-4 -top-6 text-6xl font-serif text-white/5 select-none pointer-events-none">"</div>
+            <p class="text-xl md:text-2xl font-serif text-white reflection-text relative z-10 font-light">
+                {{ sections.philosophy }}
+            </p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- SECTION 3: Story — A Reflective Story               -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    {% if sections.story %}
+    <div class="w-full p-8 md:p-10 rounded-3xl bg-darkslate/20 border border-white/5 backdrop-blur-md shadow-lg mb-6 section-card fade-in-delay-3 hover:border-white/10">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="w-11 h-11 rounded-full bg-caramel/10 border border-caramel/20 flex items-center justify-center text-caramel">
+                <!-- Flame/Candle Icon -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"></path>
+                </svg>
+            </div>
+            <div class="flex flex-col">
+                <span class="text-xs tracking-widest uppercase text-caramel/80 font-semibold">A Story</span>
+                <span class="text-sm text-mutedteal/60">A mirror, not a map</span>
+            </div>
+        </div>
+        <div class="story-accent">
+            <p class="text-lg font-serif italic text-warmgray leading-relaxed">
+                {{ sections.story }}
+            </p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- SECTION 4: Reflection Prompt — Sit With This        -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    {% if sections.reflection %}
+    <div class="w-full p-10 md:p-14 rounded-3xl bg-gradient-to-br from-darkslate/40 to-obsidian border border-caramel/15 backdrop-blur-xl shadow-xl mb-6 section-card fade-in-delay-4 hover:border-caramel/30 text-center">
+        <div class="flex items-center justify-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-full bg-caramel/10 border border-caramel/20 flex items-center justify-center text-caramel">
+                <!-- Question Mark Icon -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01"></path>
+                </svg>
+            </div>
+            <span class="text-xs tracking-widest uppercase text-caramel/70 font-semibold">Sit With This</span>
+        </div>
+        <p class="text-xl md:text-2xl font-serif text-white font-light leading-relaxed max-w-2xl mx-auto">
+            {{ sections.reflection }}
+        </p>
+    </div>
+    {% endif %}
+    
+    <!-- Action Buttons -->
+    <div class="mt-10 flex justify-center gap-4 fade-in-delay-5">
+        <a href="{% url 'home' %}" class="px-8 py-3.5 rounded-full bg-caramel/90 border border-caramel text-obsidian hover:bg-caramel hover:shadow-lg hover:shadow-caramel/20 transition-all duration-300 text-sm font-semibold flex items-center gap-3">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            Reflect Again
+        </a>
+        <a href="{% url 'home' %}" class="px-8 py-3.5 rounded-full border border-white/10 bg-darkslate/30 backdrop-blur-sm text-warmgray hover:bg-white/10 hover:border-white/20 transition-all duration-300 text-sm font-medium flex items-center gap-3">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Return to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock content %}
